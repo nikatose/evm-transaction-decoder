@@ -32,6 +32,12 @@ describe("EVM Transaction Decoder", () => {
     }).toThrow("Invalid hexadecimal input");
   });
 
+  test("rejects odd-length hexadecimal data", () => {
+    expect(() => {
+      decodeTransaction("0xa9059cb");
+    }).toThrow("Hexadecimal data must contain complete bytes");
+  });
+
   test("rejects short input", () => {
     expect(() => {
       decodeTransaction("0x1234");
