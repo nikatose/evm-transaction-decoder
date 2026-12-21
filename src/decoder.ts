@@ -59,6 +59,10 @@ export function decodeTransaction(
     throw new Error("Invalid hexadecimal input");
   }
 
+  if (normalized.length % 2 !== 0) {
+    throw new Error("Hexadecimal data must contain complete bytes");
+  }
+
   if (normalized.length < 10) {
     throw new Error("Transaction data is too short");
   }
